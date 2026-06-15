@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blind Box Top References</title>
+  <meta name="description" content="A curated literature map for blind-box, loot-box, opaque-selling, social-comparison, and welfare references.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://unpkg.com">
+  <style>
+    :root {
+      --ink: #18212b;
+      --muted: #65717d;
+      --line: #d7dde3;
+      --paper: #f7f8f6;
+      --surface: #ffffff;
+      --navy: #17324a;
+      --rust: #aa4b35;
+      --gold: #c5922d;
+      --green: #486c59;
+      --violet: #6b5a8d;
+      --blue: #4f7da8;
+      --shadow: 0 18px 45px rgba(24, 33, 43, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, rgba(23, 50, 74, 0.06), rgba(23, 50, 74, 0) 360px),
+        var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      letter-spacing: 0;
+    }
+
+    .site-shell {
+      min-height: 100vh;
+    }
+
+    .hero {
+      position: relative;
+      min-height: min(620px, 72vh);
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      color: #fff;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-image: url("assets/research-map.png");
+      background-position: center;
+      background-size: cover;
+      transform: scale(1.02);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(11, 22, 32, 0.84), rgba(11, 22, 32, 0.52) 46%, rgba(11, 22, 32, 0.14)),
+        linear-gradient(180deg, rgba(11, 22, 32, 0.08), rgba(11, 22, 32, 0.64));
+    }
+
+    .hero-inner {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 72px 0 54px;
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .eyebrow svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    h1 {
+      max-width: 900px;
+      margin: 0;
+      font-size: clamp(2.25rem, 6vw, 5.8rem);
+      line-height: 0.96;
+      font-weight: 850;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-copy {
+      width: min(780px, 100%);
+      max-width: 100%;
+      margin: 22px 0 0;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: clamp(1rem, 2vw, 1.28rem);
+      line-height: 1.75;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(130px, 1fr));
+      gap: 12px;
+      width: min(820px, 100%);
+      margin-top: 30px;
+    }
+
+    .metric {
+      min-height: 90px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(9px);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.86rem;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 24px 0 72px;
+    }
+
+    .notice {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 14px 16px;
+      border: 1px solid rgba(170, 75, 53, 0.34);
+      border-radius: var(--radius);
+      background: #fff8f3;
+      color: #604235;
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .notice svg {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      color: var(--rust);
+    }
+
+    .notice div {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 286px minmax(0, 1fr);
+      gap: 22px;
+      margin-top: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 10px 30px rgba(24, 33, 43, 0.06);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 18px;
+      padding: 16px;
+    }
+
+    .control-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #3b4752;
+      text-transform: uppercase;
+    }
+
+    .control-label svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      width: 17px;
+      height: 17px;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px 0 36px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(79, 125, 168, 0.18);
+    }
+
+    .filters {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      min-height: 42px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.is-active {
+      border-color: rgba(23, 50, 74, 0.5);
+      background: #eef4f7;
+    }
+
+    .filter-btn svg {
+      width: 17px;
+      height: 17px;
+      color: var(--navy);
+    }
+
+    .filter-btn .count {
+      min-width: 28px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #edf0f2;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    .legend {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--navy);
+      flex: 0 0 auto;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2.15rem);
+      line-height: 1.12;
+    }
+
+    .sort-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .sort-wrap select {
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+      padding: 0 32px 0 10px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ref-card {
+      position: relative;
+      display: grid;
+      gap: 14px;
+      min-height: 330px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 12px 28px rgba(24, 33, 43, 0.06);
+      overflow: hidden;
+    }
+
+    .ref-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--theme, var(--navy));
+    }
+
+    .ref-top {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .ref-title {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.25;
+    }
+
+    .year {
+      min-width: 58px;
+      padding: 5px 8px;
+      border-radius: var(--radius);
+      background: #eff2f4;
+      color: #2f3b45;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .authors,
+    .venue,
+    .use,
+    .file-name {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .use {
+      color: #303d48;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 26px;
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fafafa;
+      color: #3e4954;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .tag.core {
+      border-color: rgba(170, 75, 53, 0.4);
+      background: #fff2ec;
+      color: #7c3324;
+    }
+
+    .tag.bridge {
+      border-color: rgba(197, 146, 45, 0.48);
+      background: #fff7df;
+      color: #6f4f11;
+    }
+
+    .file-name {
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.79rem;
+      overflow-wrap: anywhere;
+    }
+
+    .matrix {
+      margin-top: 26px;
+      padding: 20px;
+    }
+
+    .matrix-head {
+      display: flex;
+      gap: 14px;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .matrix-head h2,
+    .notes h2 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+
+    .matrix-head p,
+    .notes p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(130px, 1fr));
+      gap: 10px;
+    }
+
+    .matrix-cell {
+      min-height: 128px;
+      padding: 14px;
+      border-radius: var(--radius);
+      color: #fff;
+      background: var(--cell);
+    }
+
+    .matrix-cell strong {
+      display: block;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .matrix-cell span {
+      display: block;
+      margin-top: 10px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .notes {
+      margin-top: 22px;
+      padding: 20px;
+    }
+
+    .note-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .note {
+      padding: 16px;
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .note h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .note p {
+      margin: 0;
+      color: #465461;
+      font-size: 0.92rem;
+    }
+
+    .empty-state {
+      display: none;
+      padding: 34px;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty-state.is-visible {
+      display: block;
+    }
+
+    @media (max-width: 940px) {
+      .hero-metrics,
+      .layout,
+      .cards,
+      .note-grid,
+      .matrix-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .hero {
+        min-height: 620px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-inner,
+      main {
+        width: min(1180px, calc(100% - 28px));
+      }
+
+      .hero {
+        min-height: 590px;
+      }
+
+      h1 {
+        font-size: clamp(2.1rem, 12vw, 3.65rem);
+        line-height: 1.02;
+      }
+
+      .metric {
+        min-height: 74px;
+      }
+
+      .ref-card {
+        min-height: auto;
+      }
+
+      .toolbar,
+      .matrix-head {
+        align-items: stretch;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow"><i data-lucide="boxes"></i> Blind Box Literature Map</div>
+        <h1>盲盒机制 Top References</h1>
+        <p class="hero-copy">把 `top_reference` 里的核心 PDF 整理成一张可检索的研究地图：概率销售与 loot box 设计、同伴效应与社会比较、稀缺/地位偏好，以及参考依赖与福利分析。</p>
+        <div class="hero-metrics" aria-label="文献概览">
+          <div class="metric"><strong id="metricRefs">25</strong><span>去重文献</span></div>
+          <div class="metric"><strong>26</strong><span>PDF 文件</span></div>
+          <div class="metric"><strong>5</strong><span>机制主题</span></div>
+          <div class="metric"><strong>1999-2026</strong><span>年份范围</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="notice">
+        <i data-lucide="shield-alert"></i>
+        <div>该网页只整理元数据和研究用途，不内嵌论文 PDF。`NBER_keep_up_Jansens.pdf` 与 `NBER_keep_up_Jansens 1.pdf` 内容重复，页面只保留一条记录。</div>
+      </section>
+
+      <div class="layout">
+        <aside class="panel sidebar">
+          <label class="control-label" for="searchInput"><i data-lucide="search"></i> Search</label>
+          <div class="search-wrap">
+            <i data-lucide="search"></i>
+            <input id="searchInput" type="search" placeholder="标题、作者、机制、文件名">
+          </div>
+
+          <div class="control-label"><i data-lucide="sliders-horizontal"></i> Theme</div>
+          <div class="filters" id="themeFilters"></div>
+
+          <div class="control-label"><i data-lucide="layers-3"></i> Priority</div>
+          <div class="filters" id="priorityFilters"></div>
+
+          <div class="control-label"><i data-lucide="palette"></i> Legend</div>
+          <div class="legend" id="legend"></div>
+        </aside>
+
+        <section>
+          <div class="toolbar">
+            <h2 class="section-title"><span id="resultCount">25</span> references</h2>
+            <label class="sort-wrap">
+              <i data-lucide="arrow-up-down"></i>
+              <select id="sortSelect">
+                <option value="priority">按综述优先级</option>
+                <option value="yearDesc">按年份从新到旧</option>
+                <option value="yearAsc">按年份从旧到新</option>
+                <option value="theme">按主题</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="cards" id="cards"></div>
+          <div class="empty-state" id="emptyState">没有匹配的文献。</div>
+
+          <section class="panel matrix">
+            <div class="matrix-head">
+              <div>
+                <h2>机制地图</h2>
+                <p>每个主题对应一段最自然的相关文献写法。</p>
+              </div>
+            </div>
+            <div class="matrix-grid" id="matrixGrid"></div>
+          </section>
+
+          <section class="panel notes">
+            <h2>写作放置建议</h2>
+            <p>这几个段落可以直接转成 related literature 的结构。</p>
+            <div class="note-grid">
+              <article class="note" style="--accent: var(--rust)">
+                <h3>概率销售 / 盲盒设计</h3>
+                <p>先放 opaque selling 与 probabilistic goods，再接 loot boxes 与 blind boxes。重点对比：你的模型把“公开结果后的比较压力”和“续购状态”放进动态机制。</p>
+              </article>
+              <article class="note" style="--accent: var(--navy)">
+                <h3>同伴效应 / 社会比较</h3>
+                <p>Bailey、Bursztyn、Cullen、van Rooij 等文献可支撑“他人拥有/收入/信息改变自身行为与福利”。你的差异在于比较对象是随机结果而非固定产品采用。</p>
+              </article>
+              <article class="note" style="--accent: var(--green)">
+                <h3>福利 / 行为偏好</h3>
+                <p>Reference dependence、salience、regret、fairness 和 superiority-seeking 适合解释 FOMO loss 的规范含义：它可能是偏误，也可能是社会偏好的一部分。</p>
+              </article>
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    const themeMeta = {
+      "probabilistic": { label: "概率销售 / 盲盒", color: "#aa4b35", icon: "package-open" },
+      "social": { label: "同伴效应 / 社会比较", color: "#17324a", icon: "users" },
+      "rarity": { label: "稀缺 / 地位商品", color: "#c5922d", icon: "sparkles" },
+      "welfare": { label: "行为偏好 / 福利", color: "#486c59", icon: "scale" },
+      "retention": { label: "留存 / 动态需求", color: "#6b5a8d", icon: "git-branch" }
+    };
+
+    const priorityOrder = { core: 0, bridge: 1, background: 2 };
+    const priorityMeta = {
+      core: { label: "Core", icon: "star" },
+      bridge: { label: "Bridge", icon: "combine" },
+      background: { label: "Background", icon: "book-open" }
+    };
+
+    const references = [
+      {
+        title: "Pricing and Rarity Design of Blind Boxes",
+        authors: "Ming Hu, Taojie Qin, Shreyas Sekar",
+        year: 2026,
+        venue: "Working paper",
+        theme: "probabilistic",
+        priority: "core",
+        type: "Theory",
+        hook: "直接研究 blind boxes 的定价、稀有款概率和利润条件，可作为最贴近的机制参照。",
+        file: "huming_blindbox.pdf",
+        keywords: ["blind boxes", "rarity", "pricing", "assortment", "collectibles"]
+      },
+      {
+        title: "Designing Loot Boxes: Implications for Profits and Welfare",
+        authors: "Jin Miao, Sanjay Jain",
+        year: 2024,
+        venue: "Marketing Science",
+        theme: "probabilistic",
+        priority: "core",
+        type: "Theory",
+        hook: "把 loot box 作为概率分配机制，讨论利润、市场扩张和 welfare，是盲盒设计段落的核心引用。",
+        file: "MktS_Miao_Jain_loot-boxes_2024_MktS.pdf",
+        link: "https://doi.org/10.1287/mksc.2023.0007",
+        keywords: ["loot boxes", "welfare", "probabilistic selling", "pricing"]
+      },
+      {
+        title: "Algorithms for Loot Box Design",
+        authors: "Jiangze Han, Christopher Thomas Ryan, Xin T. Tong",
+        year: 2026,
+        venue: "Operations Research",
+        theme: "probabilistic",
+        priority: "core",
+        type: "Algorithmic theory",
+        hook: "从价格和掉落概率的算法设计角度刻画 loot box 设计难度，适合放在模型/设计文献比较中。",
+        file: "OR_lootbox_2026.pdf",
+        link: "https://doi.org/10.1287/opre.2023.0026",
+        keywords: ["loot boxes", "drop rate", "pricing algorithms", "NP-hard"]
+      },
+      {
+        title: "Revenue Management with Strategic Customers: Last-Minute Selling and Opaque Selling",
+        authors: "Kinshuk Jerath, Serguei Netessine, Senthil K. Veeraraghavan",
+        year: 2010,
+        venue: "Management Science",
+        theme: "probabilistic",
+        priority: "bridge",
+        type: "Theory",
+        hook: "经典 opaque selling 文献，说明不透明销售如何处理战略消费者与库存压力，但不包含公开结果后的 FOMO 比较。",
+        file: "MS_2010_OpaqueSelling.pdf",
+        link: "https://doi.org/10.1287/mnsc.1090.1125",
+        keywords: ["opaque selling", "strategic customers", "revenue management"]
+      },
+      {
+        title: "Sell Probabilistic Goods? A Behavioral Explanation for Opaque Selling",
+        authors: "Tingliang Huang, Yimin Yu",
+        year: 2014,
+        venue: "Marketing Science",
+        theme: "probabilistic",
+        priority: "bridge",
+        type: "Behavioral theory",
+        hook: "说明概率商品可利用 anecdotal reasoning 等有限理性获利，可支撑盲盒机制的行为解释。",
+        file: "Mkts_huang-yu-2014-sell-probabilistic-goods.pdf",
+        link: "https://doi.org/10.1287/mksc.2014.0851",
+        keywords: ["probabilistic goods", "bounded rationality", "opaque selling"]
+      },
+      {
+        title: "Too Good To Go: Combating Food Waste with Surprise Clearance",
+        authors: "Luyi Yang, Man Yu",
+        year: 2026,
+        venue: "Management Science",
+        theme: "probabilistic",
+        priority: "background",
+        type: "Theory",
+        hook: "surprise bag 是现实版随机/不透明产品，可作为盲盒之外的应用背景和库存清仓参照。",
+        file: "MS_Surprise_Clearance_2026.pdf",
+        keywords: ["surprise bags", "clearance", "uncertainty", "food waste"]
+      },
+      {
+        title: "The Power of Opaque Products in Pricing",
+        authors: "Adam N. Elmachtoub, Michael L. Hamilton",
+        year: 2021,
+        venue: "Management Science",
+        theme: "probabilistic",
+        priority: "background",
+        type: "Theory",
+        hook: "与 opaque product 的定价能力相关，适合补足随机/不透明产品线的理论背景。",
+        file: "MS_power_opaque_product.pdf",
+        link: "https://doi.org/10.1287/mnsc.2020.3750",
+        keywords: ["opaque products", "pricing", "probabilistic selling"]
+      },
+      {
+        title: "Consumer Demand with Social Influences: Evidence from an E-Commerce Platform",
+        authors: "El Hadi Caoui, Chiara Farronato, John J. Horton, Robert Schultz",
+        year: 2026,
+        venue: "Management Science",
+        theme: "rarity",
+        priority: "core",
+        type: "Empirical",
+        hook: "用限量鞋拍卖量化 rarity 对支付意愿的影响，是盲盒稀有款/隐藏款价值机制的强证据。",
+        file: "MS_Consumer_Demand_Social_Influence_2026.pdf",
+        link: "https://doi.org/10.1287/mnsc.2024.04995",
+        keywords: ["rarity", "social influence", "limited edition", "auctions", "conspicuous consumption"]
+      },
+      {
+        title: "Superiority-Seeking and the Preference for Exclusion",
+        authors: "Alex Imas, Kristof Madarasz",
+        year: 2024,
+        venue: "Review of Economic Studies",
+        theme: "rarity",
+        priority: "core",
+        type: "Theory and experiments",
+        hook: "解释“别人想要但不能拥有”会提高自身价值，和隐藏款、限量款、排他性消费高度贴合。",
+        file: "RES_Superiority_Seeking_2024.pdf",
+        link: "https://doi.org/10.1093/restud/rdad079",
+        keywords: ["superiority-seeking", "exclusion", "scarcity", "Veblen effects"]
+      },
+      {
+        title: "Status Goods",
+        authors: "Leonardo Bursztyn, Bruno Ferman, Stefano Fiorin, Martin Kanz, Gautam Rao",
+        year: 2018,
+        venue: "Quarterly Journal of Economics",
+        theme: "rarity",
+        priority: "core",
+        type: "Field experiment",
+        hook: "地位商品与社会可见性对支付意愿的影响，是稀有款公开展示价值的基础引用。",
+        file: "QJE_Bursztyn-STATUSGOODS-2018.pdf",
+        keywords: ["status goods", "social visibility", "willingness to pay"]
+      },
+      {
+        title: "When Product Markets Become Collective Traps: The Case of Social Media",
+        authors: "Leonardo Bursztyn, Benjamin Handel, Rafael Jimenez-Duran, Christopher Roth",
+        year: 2025,
+        venue: "American Economic Review",
+        theme: "social",
+        priority: "bridge",
+        type: "Experiments and welfare",
+        hook: "强调非用户外部性和 collective trap，可帮助论证公开结果与社会压力如何改变福利判断。",
+        file: "AER_Collective_Traps_2025.pdf",
+        link: "https://doi.org/10.1257/aer.20231468",
+        keywords: ["externalities", "social media", "nonusers", "consumer welfare"]
+      },
+      {
+        title: "Peer Effects in Product Adoption",
+        authors: "Michael Bailey, Drew Johnston, Theresa Kuchler, Johannes Stroebel, Arlene Wong",
+        year: 2022,
+        venue: "American Economic Journal: Applied Economics",
+        theme: "social",
+        priority: "core",
+        type: "Empirical",
+        hook: "直接支持“朋友/同伴采用产品会改变自身采用概率”，可接到盲盒中的公开结果和续购需求。",
+        file: "AEJ_Bailey-PeerEffectsProduct-2022.pdf",
+        keywords: ["peer effects", "product adoption", "social networks", "dynamic pricing"]
+      },
+      {
+        title: "Understanding Mechanisms Underlying Peer Effects: Evidence from a Field Experiment on Financial Decisions",
+        authors: "Leonardo Bursztyn, Florian Ederer, Bruno Ferman, Noam Yuchtman",
+        year: 2014,
+        venue: "Econometrica",
+        theme: "social",
+        priority: "core",
+        type: "Field experiment",
+        hook: "把 peer effects 区分为社会学习与社会效用。盲盒里的“别人抽中我没抽中”更像社会效用/比较状态。",
+        file: "econometrica_Bursztyn-UNDERSTANDING_MECHANISMS_UNDERLYING-2014.pdf",
+        keywords: ["peer effects", "social learning", "social utility", "financial decisions"]
+      },
+      {
+        title: "How Much Does Your Boss Make? The Effects of Salary Comparisons",
+        authors: "Zoe Cullen, Ricardo Perez-Truglia",
+        year: 2022,
+        venue: "Journal of Political Economy",
+        theme: "social",
+        priority: "bridge",
+        type: "Field experiment",
+        hook: "工资信息引发上下比较并改变行为，可作为“相对状态信息改变行动”的高质量证据。",
+        file: "JPE_HowMuchDoesYourBossMake_2022.pdf",
+        keywords: ["salary comparisons", "information", "relative status", "behavior"]
+      },
+      {
+        title: "The Effect of Providing Peer Information on Retirement Savings Decisions",
+        authors: "John Beshears, James J. Choi, David Laibson, Brigitte C. Madrian, Katherine L. Milkman",
+        year: 2015,
+        venue: "Journal of Finance",
+        theme: "social",
+        priority: "bridge",
+        type: "Field experiment",
+        hook: "同伴信息可能抑制而非提升行为，适合支持“曝光/可见性效果不一定单调”的论点。",
+        file: "JOF_BESHEARS-EffectProvidingPeer-2015.pdf",
+        keywords: ["peer information", "retirement savings", "social comparison"]
+      },
+      {
+        title: "Keeping Up with the Jansens: Causal Peer Effects on Household Spending, Beliefs and Happiness",
+        authors: "Maarten van Rooij, Olivier Coibion, Dimitris Georgarakos, Bernardo Candia, Yuriy Gorodnichenko",
+        year: 2024,
+        venue: "NBER Working Paper 32107",
+        theme: "social",
+        priority: "bridge",
+        type: "Experiment",
+        hook: "给家庭随机提供同伴收入/债务信息，研究支出、信念和幸福感，是社会比较影响福利的近期证据。",
+        file: "NBER_keep_up_Jansens.pdf",
+        link: "https://www.nber.org/papers/w32107",
+        keywords: ["peer effects", "household spending", "beliefs", "happiness"]
+      },
+      {
+        title: "Real-Time Feedback and Social Comparison Reports Impact Resource Use and Welfare",
+        authors: "Mark A. Andor, Lorenz Goette, Michael K. Price, Anna Schulze-Tilling, Lukas Tomberg",
+        year: 2025,
+        venue: "Discussion Paper / NBER author network",
+        theme: "social",
+        priority: "background",
+        type: "Field experiment",
+        hook: "实时反馈与社会比较报告改变资源使用和 welfare，可为“反馈/公开结果”的政策含义提供旁证。",
+        file: "NBER_2025_Real-Time Feedback.pdf",
+        keywords: ["real-time feedback", "social comparison", "welfare", "resource use"]
+      },
+      {
+        title: "To Compare Is Human: A Review of Social Comparison Theory in Organizational Settings",
+        authors: "Michael J. Matthews, Thomas K. Kelemen",
+        year: 2025,
+        venue: "Journal of Management",
+        theme: "social",
+        priority: "background",
+        type: "Review",
+        hook: "综述社会比较理论，适合在文献综述开头给出跨学科概念语言。",
+        file: "JOM_Matthews MJ, Kelemen TK (2025).pdf",
+        keywords: ["social comparison theory", "review", "organizations"]
+      },
+      {
+        title: "Exploring Peer Effects Associated with User Retention in a Socially Connected Business",
+        authors: "Yijun Chen, Nitin Mehta",
+        year: 2026,
+        venue: "Marketing Science",
+        theme: "retention",
+        priority: "bridge",
+        type: "Empirical model",
+        hook: "用户留存与网络 spillover 的权衡，与盲盒续购人群 composition matters 的动态逻辑相近。",
+        file: "MktS_Chen-Mehta_PeerEffects_2026_annotated_stopping_payoff.pdf",
+        keywords: ["retention", "peer effects", "socially connected business", "targeted promotion"]
+      },
+      {
+        title: "The Welfare Economics of Reference Dependence",
+        authors: "Daniel Reck, Arthur Seibold",
+        year: 2023,
+        venue: "NBER Working Paper 31381 / AEJ: Applied forthcoming",
+        theme: "welfare",
+        priority: "core",
+        type: "Welfare theory",
+        hook: "为 reference dependence 下的福利分析提供规范框架，适合处理 FOMO loss 是偏误还是效用的一部分。",
+        file: "AEJAE_forthcoming_The_Welfare_Economics_of_Reference_Dependence,.pdf",
+        link: "https://www.nber.org/papers/w31381",
+        keywords: ["reference dependence", "welfare economics", "behavioral welfare"]
+      },
+      {
+        title: "Salience Theory of Choice Under Risk",
+        authors: "Pedro Bordalo, Nicola Gennaioli, Andrei Shleifer",
+        year: 2012,
+        venue: "Quarterly Journal of Economics",
+        theme: "welfare",
+        priority: "bridge",
+        type: "Behavioral theory",
+        hook: "稀有高价值结果可能因显著性被过度加权，可解释隐藏款/大奖在随机产品设计中的吸引力。",
+        file: "QJE_Bordalo-SALIENCETHEORYCHOICE-2012.pdf",
+        keywords: ["salience", "choice under risk", "lotteries", "behavioral economics"]
+      },
+      {
+        title: "A Model of Regret, Investor Behavior, and Market Turbulence",
+        authors: "Jie Qin",
+        year: 2015,
+        venue: "Journal of Economic Theory",
+        theme: "welfare",
+        priority: "background",
+        type: "Theory",
+        hook: "regret over action/inaction 可为错失隐藏款、停止续购后的后悔成本提供行为基础。",
+        file: "JET_Qin_2015.pdf",
+        link: "https://doi.org/10.1016/j.jet.2015.08.010",
+        keywords: ["regret", "inaction", "market participation", "herding"]
+      },
+      {
+        title: "Social Preferences under Risk: Equality of Opportunity versus Equality of Outcome",
+        authors: "Kota Saito",
+        year: 2013,
+        venue: "American Economic Review",
+        theme: "welfare",
+        priority: "background",
+        type: "Theory",
+        hook: "区分事前机会公平与事后结果公平，适合讨论随机抽取机制的公平感。",
+        file: "AER_Saito, Kota_2013.pdf",
+        link: "https://doi.org/10.1257/aer.103.7.3084",
+        keywords: ["risk", "fairness", "equality of opportunity", "social preferences"]
+      },
+      {
+        title: "A Theory of Fairness, Competition, and Cooperation",
+        authors: "Ernst Fehr, Klaus M. Schmidt",
+        year: 1999,
+        venue: "Quarterly Journal of Economics",
+        theme: "welfare",
+        priority: "background",
+        type: "Behavioral theory",
+        hook: "经典 inequality aversion 模型，可作为比较损失和相对结果不平等的基础文献。",
+        file: "QJE_Fehr & Schmidt-1999.pdf",
+        link: "https://doi.org/10.1162/003355399556151",
+        keywords: ["fairness", "inequality aversion", "competition", "cooperation"]
+      },
+      {
+        title: "Loot Box Pricing and Design",
+        authors: "Ningyuan Chen, Adam N. Elmachtoub, Michael L. Hamilton, Xiao Lei",
+        year: 2021,
+        venue: "Management Science",
+        theme: "probabilistic",
+        priority: "core",
+        type: "Theory",
+        hook: "早期正式建模 loot box 的定价、重复购买、duplicate/unique box 与监管问题，是核心对比文献。",
+        file: "MS_lootbox_NingyuanC.pdf",
+        link: "https://doi.org/10.1287/mnsc.2020.3748",
+        keywords: ["loot boxes", "pricing", "duplicates", "probabilistic selling"]
+      }
+    ];
+
+    const matrix = [
+      { theme: "probabilistic", value: 8, text: "概率销售、opaque selling、loot box 和 blind box 的直接机制文献。" },
+      { theme: "social", value: 8, text: "同伴采用、比较信息、社会效用和非用户外部性。" },
+      { theme: "rarity", value: 3, text: "稀缺、排他性、地位商品与 rarity premium。" },
+      { theme: "welfare", value: 5, text: "reference dependence、salience、regret、公平和福利口径。" },
+      { theme: "retention", value: 1, text: "用户留存、网络 spillover 和续购策略的桥接文献。" }
+    ];
+
+    const state = {
+      query: "",
+      theme: "all",
+      priority: "all",
+      sort: "priority"
+    };
+
+    const cardsEl = document.getElementById("cards");
+    const resultCountEl = document.getElementById("resultCount");
+    const emptyStateEl = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+
+    function icon(name) {
+      return `<i data-lucide="${name}"></i>`;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function countBy(field) {
+      return references.reduce((acc, ref) => {
+        acc[ref[field]] = (acc[ref[field]] || 0) + 1;
+        return acc;
+      }, {});
+    }
+
+    function renderFilters() {
+      const themeCounts = countBy("theme");
+      const priorityCounts = countBy("priority");
+      const themeFilters = document.getElementById("themeFilters");
+      const priorityFilters = document.getElementById("priorityFilters");
+
+      themeFilters.innerHTML = [
+        filterButton("theme", "all", "All themes", "layout-grid", references.length),
+        ...Object.entries(themeMeta).map(([key, meta]) => filterButton("theme", key, meta.label, meta.icon, themeCounts[key] || 0))
+      ].join("");
+
+      priorityFilters.innerHTML = [
+        filterButton("priority", "all", "All priorities", "list-filter", references.length),
+        ...Object.entries(priorityMeta).map(([key, meta]) => filterButton("priority", key, meta.label, meta.icon, priorityCounts[key] || 0))
+      ].join("");
+
+      document.querySelectorAll("[data-filter-field]").forEach((button) => {
+        button.addEventListener("click", () => {
+          state[button.dataset.filterField] = button.dataset.filterValue;
+          render();
+        });
+      });
+    }
+
+    function filterButton(field, value, label, iconName, count) {
+      const active = state[field] === value ? " is-active" : "";
+      return `
+        <button class="filter-btn${active}" data-filter-field="${field}" data-filter-value="${value}" type="button" title="${escapeHtml(label)}">
+          ${icon(iconName)}
+          <span>${escapeHtml(label)}</span>
+          <span class="count">${count}</span>
+        </button>
+      `;
+    }
+
+    function renderLegend() {
+      document.getElementById("legend").innerHTML = Object.values(themeMeta).map((meta) => `
+        <div class="legend-row">
+          <span class="swatch" style="background:${meta.color}"></span>
+          <span>${escapeHtml(meta.label)}</span>
+        </div>
+      `).join("");
+    }
+
+    function searchableText(ref) {
+      return [
+        ref.title,
+        ref.authors,
+        ref.venue,
+        ref.theme,
+        themeMeta[ref.theme].label,
+        ref.type,
+        ref.hook,
+        ref.file,
+        ref.keywords.join(" ")
+      ].join(" ").toLowerCase();
+    }
+
+    function getFilteredRefs() {
+      const query = state.query.trim().toLowerCase();
+      return references
+        .filter((ref) => state.theme === "all" || ref.theme === state.theme)
+        .filter((ref) => state.priority === "all" || ref.priority === state.priority)
+        .filter((ref) => !query || searchableText(ref).includes(query))
+        .sort((a, b) => {
+          if (state.sort === "yearDesc") return b.year - a.year || a.title.localeCompare(b.title);
+          if (state.sort === "yearAsc") return a.year - b.year || a.title.localeCompare(b.title);
+          if (state.sort === "theme") return themeMeta[a.theme].label.localeCompare(themeMeta[b.theme].label) || priorityOrder[a.priority] - priorityOrder[b.priority];
+          return priorityOrder[a.priority] - priorityOrder[b.priority] || b.year - a.year || a.title.localeCompare(b.title);
+        });
+    }
+
+    function renderCards(refs) {
+      cardsEl.innerHTML = refs.map((ref) => {
+        const theme = themeMeta[ref.theme];
+        const priorityClass = ref.priority === "core" ? "core" : ref.priority === "bridge" ? "bridge" : "";
+        const external = ref.link ? `<a class="tag" href="${escapeHtml(ref.link)}" target="_blank" rel="noreferrer">${icon("external-link")} Source</a>` : "";
+        return `
+          <article class="ref-card" style="--theme:${theme.color}">
+            <div class="ref-top">
+              <h3 class="ref-title">${escapeHtml(ref.title)}</h3>
+              <span class="year">${ref.year}</span>
+            </div>
+            <p class="authors">${escapeHtml(ref.authors)}</p>
+            <p class="venue">${escapeHtml(ref.venue)} · ${escapeHtml(ref.type)}</p>
+            <div class="tag-row">
+              <span class="tag" style="border-color:${theme.color}55;background:${theme.color}12;color:${theme.color}">${icon(theme.icon)} ${escapeHtml(theme.label)}</span>
+              <span class="tag ${priorityClass}">${icon(priorityMeta[ref.priority].icon)} ${escapeHtml(priorityMeta[ref.priority].label)}</span>
+              ${external}
+            </div>
+            <p class="use">${escapeHtml(ref.hook)}</p>
+            <div class="tag-row">
+              ${ref.keywords.slice(0, 4).map((keyword) => `<span class="tag">${escapeHtml(keyword)}</span>`).join("")}
+            </div>
+            <p class="file-name">${escapeHtml(ref.file)}</p>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderMatrix() {
+      document.getElementById("matrixGrid").innerHTML = matrix.map((item) => {
+        const meta = themeMeta[item.theme];
+        return `
+          <div class="matrix-cell" style="--cell:${meta.color}">
+            <strong>${item.value}</strong>
+            <span>${escapeHtml(meta.label)}</span>
+            <span>${escapeHtml(item.text)}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      document.querySelectorAll("[data-filter-field]").forEach((button) => {
+        button.classList.toggle("is-active", state[button.dataset.filterField] === button.dataset.filterValue);
+      });
+
+      const refs = getFilteredRefs();
+      resultCountEl.textContent = refs.length;
+      document.getElementById("metricRefs").textContent = references.length;
+      renderCards(refs);
+      emptyStateEl.classList.toggle("is-visible", refs.length === 0);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    searchInput.addEventListener("input", (event) => {
+      state.query = event.target.value;
+      render();
+    });
+
+    sortSelect.addEventListener("change", (event) => {
+      state.sort = event.target.value;
+      render();
+    });
+
+    renderFilters();
+    renderLegend();
+    renderMatrix();
+    render();
+  </script>
+</body>
+</html>
